@@ -1,0 +1,24 @@
+{
+  "name": "Audio de la lectura y audiolibros",
+  "description": "Guarda una lectura como archivo de audio o como audiolibro EPUB (Archivo → Exportar → Complementos).",
+  "audio": {
+    "label": "Audio de la lectura",
+    "description": "Graba cada línea con la voz que le asigna la lectura, con las mismas pausas, en un solo archivo de audio. Un guion largo tarda un rato."
+  },
+  "book": {
+    "label": "Audiolibro con texto (EPUB)",
+    "description": "El texto del guion y la grabación juntos, un capítulo por escena. Los lectores de libros electrónicos que reproducen libros leídos en voz alta resaltan cada línea mientras se pronuncia."
+  },
+  "format": {
+    "aacAudio": "Obtendrás audio AAC (.m4a), que se reproduce en casi cualquier reproductor.",
+    "opusAudio": "Este dispositivo no tiene codificador AAC, así que obtendrás audio Opus (.opus). La mayoría de reproductores y navegadores actuales lo reproducen, pero algunos antiguos no.",
+    "aacBook": "El audio del libro será AAC, el formato que esperan las apps de lectura que reproducen libros leídos en voz alta.",
+    "opusBook": "Este dispositivo no tiene codificador AAC, así que el audio del libro será Opus. No todas las apps de lectura reproducen Opus en un EPUB: prueba el libro en la tuya antes de compartirlo."
+  },
+  "unavailable": "Este dispositivo no tiene un codificador de audio que esta exportación pueda usar (necesita AAC u Opus). Prueba OpenDraft en otro dispositivo o en un navegador actual.",
+  "saving": "Guardando el audio…",
+  "packing": "Montando el audiolibro…",
+  "sceneN": "Escena {{n}}",
+  "contents": "Contenido",
+  "summary": "El texto completo del guion con una lectura grabada de cada línea. Cada línea se resalta mientras se lee."
+}

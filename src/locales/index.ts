@@ -1,0 +1,21 @@
+import ar from './ar.json';
+import bn from './bn.json';
+import en from './en.json';
+import es from './es.json';
+import fa from './fa.json';
+import fr from './fr.json';
+import gu from './gu.json';
+import hi from './hi.json';
+import kn from './kn.json';
+import ml from './ml.json';
+import mr from './mr.json';
+import or from './or.json';
+import pa from './pa.json';
+import pt from './pt.json';
+import ru from './ru.json';
+import ta from './ta.json';
+import te from './te.json';
+import tr from './tr.json';
+import ur from './ur.json';
+
+export const resources = { ar, bn, en, es, fa, fr, gu, hi, kn, ml, mr, or, pa, pt, ru, ta, te, tr, ur };

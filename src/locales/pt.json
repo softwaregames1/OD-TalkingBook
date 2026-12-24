@@ -1,0 +1,24 @@
+{
+  "name": "Áudio da leitura e livros falados",
+  "description": "Salve uma leitura como arquivo de áudio ou como livro falado EPUB (Arquivo → Exportar → Complementos).",
+  "audio": {
+    "label": "Áudio da leitura",
+    "description": "Grava cada fala com a voz que a leitura atribui a ela, com as mesmas pausas, em um único arquivo de áudio. Um roteiro longo leva um tempo."
+  },
+  "book": {
+    "label": "Livro falado com texto (EPUB)",
+    "description": "O texto do roteiro e a gravação juntos, um capítulo por cena. Leitores de e-books que reproduzem livros em voz alta destacam cada linha enquanto é falada."
+  },
+  "format": {
+    "aacAudio": "Você receberá áudio AAC (.m4a), que toca em quase qualquer player.",
+    "opusAudio": "Este dispositivo não tem codificador AAC, então você receberá áudio Opus (.opus). A maioria dos players e navegadores atuais toca, mas alguns antigos não.",
+    "aacBook": "O áudio do livro será AAC, o formato que os apps de leitura que tocam livros narrados esperam.",
+    "opusBook": "Este dispositivo não tem codificador AAC, então o áudio do livro será Opus. Nem todo app de leitura toca Opus em um EPUB: teste o livro no seu antes de compartilhá-lo."
+  },
+  "unavailable": "Este dispositivo não tem um codificador de áudio que esta exportação possa usar (precisa de AAC ou Opus). Tente o OpenDraft em outro dispositivo ou em um navegador atual.",
+  "saving": "Salvando o áudio…",
+  "packing": "Montando o livro falado…",
+  "sceneN": "Cena {{n}}",
+  "contents": "Sumário",
+  "summary": "O texto completo do roteiro com uma leitura gravada de cada linha. Cada linha é destacada enquanto é lida."
+}

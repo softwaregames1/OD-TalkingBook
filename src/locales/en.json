@@ -1,0 +1,24 @@
+{
+  "name": "Table Read Audio and Talking Books",
+  "description": "Save a Table Read as an audio file or as a talking-book EPUB (File → Export → Add-ons).",
+  "audio": {
+    "label": "Table Read Audio",
+    "description": "Records every line in the voice Table Read casts for it, with the same pauses, as one audio file. A long script takes a while."
+  },
+  "book": {
+    "label": "Talking book (EPUB)",
+    "description": "The script’s text and the recording together, a chapter per scene. E-book readers that play read-aloud books highlight each line as it is spoken."
+  },
+  "format": {
+    "aacAudio": "You'll get AAC audio (.m4a), which plays in almost any audio player.",
+    "opusAudio": "This device has no AAC encoder, so you'll get Opus audio (.opus). Most current players and browsers play it, but some older ones don't.",
+    "aacBook": "The book's audio will be AAC, the format reading apps that play read-aloud books expect.",
+    "opusBook": "This device has no AAC encoder, so the book's audio will be Opus. Not every reading app plays Opus in an EPUB, so try the book in yours before sharing it."
+  },
+  "unavailable": "This device has no audio encoder this export can use (it needs AAC or Opus). Try OpenDraft on another device or in a current browser.",
+  "saving": "Saving the audio…",
+  "packing": "Putting the talking book together…",
+  "sceneN": "Scene {{n}}",
+  "contents": "Contents",
+  "summary": "The full text of the script with a recorded reading of every line. Each line is highlighted as it is read."
+}

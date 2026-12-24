@@ -1,0 +1,24 @@
+{
+  "name": "Okuma Sesi ve Sesli Kitaplar",
+  "description": "Bir okumayı ses dosyası veya sesli kitap EPUB olarak kaydedin (Dosya → Dışa aktar → Eklentiler).",
+  "audio": {
+    "label": "Okuma Sesi",
+    "description": "Her satırı okumanın ona atadığı sesle, aynı duraklamalarla tek bir ses dosyasına kaydeder. Uzun bir senaryo biraz zaman alır."
+  },
+  "book": {
+    "label": "Sesli kitap (EPUB)",
+    "description": "Senaryonun metni ve kayıt bir arada, her sahne bir bölüm. Sesli okuma yapan e-kitap okuyucuları her satırı söylenirken vurgular."
+  },
+  "format": {
+    "aacAudio": "Neredeyse her oynatıcıda çalan AAC ses (.m4a) alacaksınız.",
+    "opusAudio": "Bu cihazda AAC kodlayıcı yok, bu yüzden Opus ses (.opus) alacaksınız. Güncel oynatıcı ve tarayıcıların çoğu çalar, ancak bazı eski olanlar çalmaz.",
+    "aacBook": "Kitabın sesi, sesli okunan kitapları çalan okuma uygulamalarının beklediği AAC biçiminde olacak.",
+    "opusBook": "Bu cihazda AAC kodlayıcı yok, bu yüzden kitabın sesi Opus olacak. Her okuma uygulaması EPUB içindeki Opus'u çalmaz: paylaşmadan önce kitabı kendi uygulamanızda deneyin."
+  },
+  "unavailable": "Bu cihazda bu dışa aktarmanın kullanabileceği bir ses kodlayıcı yok (AAC veya Opus gerekir). OpenDraft'ı başka bir cihazda veya güncel bir tarayıcıda deneyin.",
+  "saving": "Ses kaydediliyor…",
+  "packing": "Sesli kitap hazırlanıyor…",
+  "sceneN": "Sahne {{n}}",
+  "contents": "İçindekiler",
+  "summary": "Senaryonun tam metni ve her satırın kaydedilmiş okuması. Her satır okunurken vurgulanır."
+}

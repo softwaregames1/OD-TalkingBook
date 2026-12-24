@@ -1,0 +1,24 @@
+{
+  "name": "Audio de la lecture et livres audio",
+  "description": "Enregistrez une lecture en fichier audio ou en livre audio EPUB (Fichier → Exporter → Modules complémentaires).",
+  "audio": {
+    "label": "Audio de la lecture",
+    "description": "Enregistre chaque ligne avec la voix que la lecture lui attribue, avec les mêmes pauses, dans un seul fichier audio. Un long scénario prend du temps."
+  },
+  "book": {
+    "label": "Livre audio synchronisé (EPUB)",
+    "description": "Le texte du scénario et l’enregistrement ensemble, un chapitre par scène. Les liseuses qui lisent les livres à voix haute surlignent chaque ligne pendant qu’elle est dite."
+  },
+  "format": {
+    "aacAudio": "Vous obtiendrez de l’audio AAC (.m4a), lisible par presque tous les lecteurs.",
+    "opusAudio": "Cet appareil n’a pas d’encodeur AAC, vous obtiendrez donc de l’audio Opus (.opus). La plupart des lecteurs et navigateurs actuels le lisent, mais certains anciens non.",
+    "aacBook": "L’audio du livre sera en AAC, le format attendu par les applications de lecture qui lisent les livres à voix haute.",
+    "opusBook": "Cet appareil n’a pas d’encodeur AAC, l’audio du livre sera donc en Opus. Toutes les applications de lecture ne lisent pas l’Opus dans un EPUB : essayez le livre dans la vôtre avant de le partager."
+  },
+  "unavailable": "Cet appareil n’a aucun encodeur audio utilisable pour cet export (il faut AAC ou Opus). Essayez OpenDraft sur un autre appareil ou dans un navigateur récent.",
+  "saving": "Enregistrement de l’audio…",
+  "packing": "Assemblage du livre audio…",
+  "sceneN": "Scène {{n}}",
+  "contents": "Sommaire",
+  "summary": "Le texte complet du scénario avec une lecture enregistrée de chaque ligne. Chaque ligne est surlignée pendant sa lecture."
+}

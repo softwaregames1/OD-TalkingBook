@@ -1,0 +1,12 @@
+{
+  "name": "od-talkingbook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenDraft add-on: save a Table Read as an audio file or a talking-book EPUB.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node ${OPENDRAFT_CORE:-../OpenDraft}/frontend/node_modules/vitest/vitest.mjs run --config vitest.config.mjs",
+    "check-types": "node ${OPENDRAFT_CORE:-../OpenDraft}/frontend/node_modules/typescript/bin/tsc --noEmit -p tsconfig.json"
+  }
+}
