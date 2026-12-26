@@ -8,7 +8,7 @@
 export interface AacTrack {
   sampleRate: number;
   channels: number;
-  /** AudioSpecificConfig (the encoder's decoderConfig.description), or null to derive it. */
+  /** The encoder's decoderConfig.description, or null to derive the AudioSpecificConfig. */
   config: Uint8Array | null;
   frames: Uint8Array[];
 }
@@ -22,6 +22,38 @@ export function audioSpecificConfig(sampleRate: number, channels: number): Uint8
   if (index < 0) throw new Error(`AAC cannot be written at ${sampleRate} Hz.`);
   const bits = (2 << 11) | (index << 7) | (channels << 3);
   return new Uint8Array([bits >> 8, bits & 0xff]);
+}
+
+/**
+ * The AudioSpecificConfig in an encoder's description. Safari and the web view
+ * of the Mac, iPhone and iPad apps give the whole ES_Descriptor (tag 3) that
+ * goes around it in an MPEG-4 file; other browsers give the bare config, which
+ * never starts with 3: its first five bits are the kind of AAC, 2 for LC.
+ * Null when a descriptor holds no config.
+ */
+export function bareConfig(description: Uint8Array): Uint8Array | null {
+  if (description[0] !== 3) return description;
+  let at = 0;
+  while (at < description.length) {
+    const tag = description[at++];
+    // The length, seven bits to a byte; the high bit says another byte follows.
+    let size = 0;
+    let more = true;
+    while (more && at < description.length) {
+      size = size * 128 + (description[at] & 0x7f);
+      more = (description[at++] & 0x80) !== 0;
+    }
+    if (tag === 5) return size && at + size <= description.length ? description.slice(at, at + size) : null;
+    if (tag === 3) {
+      // ES_ID, then the flags that say which optional fields come before the next descriptor.
+      const flags = description[at + 2];
+      at += 3 + (flags & 0x80 ? 2 : 0);
+      if (flags & 0x40) at += 1 + description[at];
+      if (flags & 0x20) at += 2;
+    } else if (tag === 4) at += 13; // DecoderConfigDescriptor's own fields
+    else at += size;
+  }
+  return null;
 }
 
 const ascii = (s: string) => [...s].map((c) => c.charCodeAt(0));
@@ -45,7 +77,7 @@ function descriptor(tag: number, body: number[]): number[] {
 
 export function writeM4a(track: AacTrack): Uint8Array {
   const { sampleRate: rate, channels, frames } = track;
-  const config = Array.from(track.config ?? audioSpecificConfig(rate, channels));
+  const config = Array.from((track.config && bareConfig(track.config)) ?? audioSpecificConfig(rate, channels));
   const duration = frames.length * SAMPLES_PER_FRAME;
   const dataSize = frames.reduce((n, f) => n + f.length, 0);
   const bitrate = duration ? Math.round((dataSize * 8 * rate) / duration) : 0;
