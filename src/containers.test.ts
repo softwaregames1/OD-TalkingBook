@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { audioSpecificConfig, writeM4a } from './mp4';
+import { audioSpecificConfig, bareConfig, writeM4a } from './mp4';
 import { oggCrc, opusHead, writeOgg } from './ogg';
 
 const text = (b: Uint8Array, at: number, n: number) => String.fromCharCode(...b.subarray(at, at + n));
@@ -43,6 +43,21 @@ describe('writeM4a', () => {
     expect(Array.from(audioSpecificConfig(24000, 1))).toEqual([0x13, 0x08]);
     expect(Array.from(audioSpecificConfig(48000, 1))).toEqual([0x11, 0x88]);
     expect(() => audioSpecificConfig(12345, 1)).toThrow();
+  });
+
+  // What the AudioEncoder of the Mac and iPhone apps gives for 24 kHz mono.
+  const descriptor = Uint8Array.from('038080802200000004808080144014001800000000000000000005808080021308068080800102'.match(/../g)!, (h) => parseInt(h, 16));
+
+  it('takes the AudioSpecificConfig out of the descriptor WebKit gives', () => {
+    expect(Array.from(bareConfig(descriptor)!)).toEqual([0x13, 0x08]);
+    expect(writeM4a({ sampleRate: 24000, channels: 1, config: descriptor, frames })).toEqual(file);
+  });
+
+  it('leaves a bare config as it is, and derives one when a descriptor is cut short', () => {
+    const bare = new Uint8Array([0x11, 0x88, 0x56, 0xe5, 0x00]);
+    expect(bareConfig(bare)).toBe(bare);
+    for (const cut of [1, 4, 8, 20, 30, 31]) expect(bareConfig(descriptor.slice(0, cut))).toBeNull();
+    expect(writeM4a({ sampleRate: 24000, channels: 1, config: descriptor.slice(0, 20), frames })).toEqual(file);
   });
 });
 
